@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Church on the Rock Gitaru</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --primary:#0056b3;
+    --accent:#ffc107;
+    --bg-dark:#000;
+    --bg-light:#f4f7f9;
+    --text-dark:#111;
+    --text-light:#fff;
+
+    
+    --section-bg: var(--bg-light);
+    --card-bg: rgba(255,255,255,.95);
+    --content-text: var(--text-dark);
+}
+
+
+body.dark {
+    background:
+        url("https://i.ibb.co/m5SVs0Zs/COTR-Logo.png") center/380px no-repeat fixed,
+        #000;
+    color: var(--text-light);
+    
+    --section-bg: #1a1a1a;
+    --card-bg: #2a2a2a;
+    --content-text: var(--text-light); 
+}
+body.light {
+    background: var(--bg-light);
+    color: var(--text-dark);
+    
+    --section-bg: var(--bg-light);
+    --card-bg: rgba(255,255,255,.95);
+    --content-text: var(--text-dark);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:Poppins,sans-serif;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    overflow-x:hidden;
+    transition: background-color 0.4s;
+}
+
+
+.dark-toggle{
+    position:fixed; left:20px; bottom:20px;
+    background:var(--primary); color:white; padding:10px 14px;
+    border-radius:25px; cursor:pointer; z-index:10;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.star{
+    position:absolute; top:-10px; width:2px; height:90px;
+    background:linear-gradient(white,transparent);
+    animation:shoot linear infinite;
+}
+@keyframes shoot{
+    from{transform:translateY(-100px)}
+    to{transform:translateY(120vh) translateX(-200px)}
+}
+
+header,main,footer{position:relative;z-index:1}
+
+
+header{
+    background:linear-gradient(135deg,var(--primary),#007bff);
+    color:white; text-align:center; padding:2rem;
+}
+header img{
+    width:130px; border-radius:50%; border:5px solid var(--accent);
+}
+main{flex:1}
+.welcome-section{
+    background:var(--section-bg); color:var(--content-text);
+    padding:3rem; text-align:center;
+}
+.values-section{
+    background:transparent; padding:2rem;
+}
+.values-section h2{
+    text-align:center; color:var(--content-text); 
+}
+.values-grid{
+    max-width:1200px; margin:auto; display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.5rem;
+}
+.value-card{
+    background:var(--card-bg); color:var(--content-text); padding:1.5rem;
+    border-radius:12px; border-left:5px solid var(--primary); text-align:center;
+    transition: background-color 0.3s, color 0.3s;
+}
+footer{
+    background:linear-gradient(135deg,#003366,var(--primary));
+    color:white; text-align:center; padding:1.5rem;
+}
+.social-links {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+.social-links a {
+    background: white;
+    color: var(--primary);
+    padding: 10px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+
+.side-tab{
+    position:fixed; right:0; padding:12px 18px;
+    background:var(--primary); color:white; cursor:pointer;
+    border-radius:10px 0 0 10px; z-index:5;
+}
+#servicesTab{top:40%}
+#contactTab{top:48%}
+
+.panel{
+    position:fixed; right:-360px; top:0; height:100%;
+    width:360px; background:#000; color:white; padding:2rem;
+    transition:.4s; z-index:6; overflow-y: auto;
+}
+.panel.active{right:0}
+.close-btn{position:absolute;top:15px;right:20px;cursor:pointer}
+
+/* --- CONTACT FORM STYLES (Adjusted for new fields) --- */
+.contact-form input[type="text"], .contact-form input[type="tel"], .contact-form select, .contact-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 1rem;
+    background: #333;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 4px;
+    box-sizing: border-box; 
+}
+.contact-form textarea{
+    height:120px;
+    margin-top: 0.5rem;
+}
+
+.contact-form label {
+    color: #ccc; 
+    font-size: 0.9em; 
+    display: block; 
+    margin-top: 0.5rem;
+}
+
+.contact-form button{
+    width:100%;
+    padding:12px;
+    background:var(--accent);
+    border:none;
+    font-weight:bold;
+    cursor:pointer;
+    transition: background 0.3s;
+}
+.contact-form button:hover{
+    background: #e0ac00;
+}
+
+.panel h2 {
+    text-align: center;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+}
+.service-card {
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    padding: 1rem;
+    margin-bottom: 1.2rem;
+    text-align: center;
+}
+.service-card img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 16px;
+    margin-bottom: 0.5rem;
+}
+.service-time {
+    font-weight: bold;
+    color: var(--accent);
+}
+
+@media (max-width: 400px) {
+    .panel {
+        width: 100%;
+    }
+    .panel.active {
+        right: 0;
+    }
+    .welcome-section, .values-section {
+        padding: 1.5rem 1rem;
+    }
+}
+</style>
+</head>
+
+<body class="light"> 
+
+<div class="stars" id="stars"></div>
+
+<div class="dark-toggle" onclick="toggleMode()">🌙 / ☀️</div>
+
+<header>
+    <img src="https://i.ibb.co/m5SVs0Zs/COTR-Logo.png" alt="COTR Logo">
+    <h1>Church on the Rock Gitaru</h1>
+</header>
+
+<main id="mainContent">
+    <section class="welcome-section">
+        <h2>Welcome Home</h2>
+        <p>All who want spiritual enhancement whether believer or non-believer are welcome.</p>
+    </section>
+
+    <section class="values-section">
+        <h2>Our Core Values</h2>
+        <div class="values-grid">
+            <div class="value-card">Christ Centered</div>
+            <div class="value-card">Unity</div>
+            <div class="value-card">Mentorship</div>
+            <div class="value-card">Excellence</div>
+            <div class="value-card">Team Work</div>
+            <div class="value-card">Integrity</div>
+            <div class="value-card">Accountability</div>
+            <div class="value-card">Servanthood</div>
+            <div class="value-card">Sanctity of Family</div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    &copy; 2025 Church on the Rock Gitaru
+    <div class="social-links">
+        <a href="https://www.facebook.com/churchontherockgitaru/" target="_blank">Facebook</a>
+        <a href="https://www.youtube.com/@churchontherockgitaru" target="_blank">YouTube</a>
+    </div>
+</footer>
+
+<div class="side-tab" id="servicesTab">Services</div>
+<div class="side-tab" id="contactTab">Contact Us</div>
+
+<div class="panel" id="contactPanel">
+    <span class="close-btn" onclick="closePanels()">✕</span>
+    <h2>Contact Us</h2>
+    <form class="contact-form" id="contactForm">
+        <label for="firstName">First Name (Required)</label>
+        <input type="text" id="firstName" name="firstName" required>
+
+        <label for="secondName">Second Name (Required)</label>
+        <input type="text" id="secondName" name="secondName" required>
+
+        <label for="responseType">Response Type</label>
+        <select id="responseType" name="responseType">
+            <option value="Compliment">Compliment</option>
+            <option value="Recommendation">Recommendation</option>
+            <option value="Complaint">Complaint</option>
+        </select>
+
+        <label for="phoneNumber">Phone Number (Optional)</label>
+        <input type="tel" id="phoneNumber" name="phoneNumber">
+        
+        <label for="message">Message (Required)</label>
+        <textarea name="message" id="message" placeholder="Type your message..." required></textarea>
+        
+        <button type="submit">Send Message</button>
+        <p id="status"></p>
+    </form>
+</div>
+
+<div class="panel" id="servicesPanel">
+    <span class="close-btn" onclick="closePanels()">✕</span>
+    <h2>Service Times</h2>
+
+    <div class="service-card">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxISEhUSEhIQFRUVFRUVFxUVEBUVFRUVFRUWFhUVFRUYHSggGBolHRUVITEhJSkrLi4uFx8zODMtNygtLisBCgoKDg0OFxAQGy0dHR8tLSstLS0tLS0tLS0rKy0tLS0tLS0tLS0tLS0tLS0tLS0rLS0tKy0tNy03LS0tLS0tLf/AABEIAQMAwgMBIgACEQEDEQH/xAAcAAABBQEBAQAAAAAAAAAAAAAAAQIDBAUGBwj/xAA9EAACAQIEBAMFBQcCBwAAAAAAAQIDEQQSITEFQVFhBnGREyIygaEUQrHR8DNSYpLB4fEVI0NTcoKDwtL/xAAZAQEBAQEBAQAAAAAAAAAAAAAAAQQDAgX/xAAgEQEBAAIBBQEBAQAAAAAAAAAAAQIRAwQSITFBURQT/9oADAMBAAIRAxEAPwD2VIUAAdGQ+xEiVMDjvFM8lRNc0ZFPH9y140q3cmvunILEgdjSxty3SrHG4fHG1g8XcDoITJEzPo1rlylICxEckNgSJAJlFyjkLYBiiLYch1gGWAe4iWAaAuUWwDQH2EASwWBggEAdYANQAuMnNLcB5Q4vxFU4WXxPRIp8R45GPuw96X4GDLNOWebu/oQZ/Hp/7Tb3k9TknI6DxDiMzUOm5gTiUEJ6mvw+sYsUamAA6fCTNSlIxcGa9AC7Bk8CvTLEEA5DxiHJAKCFSABGCYthLANFTFsFgCwlhyEARhYWwrAbcBbABmYjxHyhB+b2MqvjatT4pNLogy2QqSSJpdmRpRs1bcr4/FqlGy3tZIixvFox0jrLsYdacpPNJ6lRFWm223uytMmkJCi2AynC5sYGgMwmCNnDYYCfDUzToogoUi7TgBLTRYiRQiTRQCqI9CJCgAAAAFhbAAgCgAgCiAAAAAAAB53i/FVGOkLzfZaepkV+L1qz/dj0W50NLwlFci3S8OxXIDlqFJrkWI4eT5HVQ4OlyJ6fDkuQHL0uHPoX6HD0uRvxwaJY4ZAZlDB9i7Sw5chRJY0gIIUiaMCVUyviMfSp/FNeS1JbIsm08USRRlVOPUVtr5v8hI8ei9kvQnfF7a2ASM2PF0+S9Canj78kO+HbV0BkKiZPCncvcmkaBkjoPlqRyVt9CoAQIABiCpioBABiAAAADfZoT2ZMDQFd0xMhO0JYCHIKokliHGYuNKOafyXOT7fmA9tJZm0kt29EjC4j4opwvGks8uttPQ5/jPFalZ+87R5QWi+Zi4jEKCu2kv16nHLkdceNrY3jlap8U7LojNliurfze/kY8uIuTtBduV3pf5EuFoTlK7vs7t2s9bdb/wAVuZny5K744NSni1fdL5F6lWdm7S06Ly/P8SlhsDq81pXldXirxSXux/i1b1uX6WBjpp991NXL43z32122OGXJXWYRZ+2xhbNdXllXdrp1/sX8NjmnZx52f09d9+zKVHDqKtFJK1tLpLVvRddXqSxp635/5/8ApnO8mXyvf+eP46ChxCP6enLn8y9heJwet/qnc5aUbtPpm8/eWtpbx+XQdBu+/W3K12tuXXk+WonU8k+vN4Ma7mjVT2dyda7nF4bFSg73el20rvezS68nojZwXGl7qk7OV8qejdk29etrGrj6yXxl4cM+ms8zy1p4S+sfQrODWj0f62L1CqnqmS1KaktTbLLPDLZr2ywTHVI5XlfyfX+42x6QjQMBAGgOuAD7hcQEgFsIwFAjqTUU5S2irv8ALzOM4tjZVJOT8kuUVySN/wAS4nLGNNc/ffflFHE8XxapQcnvsu7Zy5MnXDFl8a4lGmnbWW1ujfU56KnVlmk5fq/J9yGi5TqKeZtOLTi76uWubs0dHw3CWsZMr+tOMHD+H9jbw2ES5D6FEuQgZ8snaQkKRKoCpDrHivRUhRBR7AhbiAmQOjIlpS1XZWjorRe11z208kQCxZ5settnh+N9m9brVq+u7asrd236HT4bEKavs+hw0KvLroamBxmV5vedlsn010XXkd+DmvHdfHDm4pn5+unrUVJNfXv1M6Leqe6dn+fkzQw1dTipIrY+Fmpdfdf9H6/ifVxss3Hz7LLqq7EFEPSCwAACi3Gi3AVsATHR3V+oHL+Jp3ry7aei/ueaeLcZmqez5RV/+7b/ANkei+I9K81+uX5HlWOeepN3fx/K2pl5PbTx+k3CcOdVgqRi8Ip6HR4aJlzrTjFumiZEdNEqOLoVDkIKTQBRooAAlwuQKKIFwp0SzSlpb9fQqononmq6Pg2KV7dXbfd2uaPFf2Un019Gc/w5RzrVZoO9lZtZlez6c+mxv8Yf+1LvZerR9DosrcbL8YepxkyliopCkTaQjqG5lTAQe1EAnYCoUBYodYahyQGB4zwnw1ktGrSPH8VRyVakbRV2rNJ3vdtJ/K/pY+galGNSDpy2f0PHPHHBZUKmZp66X5NK7X5Gflx+u/Fl8Q8Jeh0FA5Tg9c6jDT0MWca8V2JIRRZIca6FFuIBA64XGgUKFxAIpbj4odSpEsHs7NJq93bR30Tj3sE2Wnhr6skk1Bwjkm3NtXUbpJXWr5DalDNmTSeZc432Xu3XmmTUqWuZL35KKd+itdWvZA20eGq83a1r2fuWbknq780XeOYlXhSW7eZ+UdSLByjTg6k9oX1bvdvoYNDGurUnVfP3UuiPodJhZju/WLqMt5abLqDXVKTrkbrGxmX/AGgGb9oYAdGCYQi3sTKkluAxDkhJSsRvEpE2LdKm7lLjvCKeKpulUWvJkkMaiSpiYy2epLq+Fm55eKcX8PVcDVyzTyt+7K2j6X6Mv8PxW1z1PEZKkclWKnF9VscjxDwSleWGnzvkk9uyZl5eG+41cfLPqlSkTJlB06tJ5asJR81o/JlqnUTMVx17apU6ASMhx50uwAgpFA+CGJFmhT5hE0F3ta/936MWo3lkoqd4JWbjmu9LNa3l0ZMocru+3lz1+qI8LGrVzqcIRgnZO6a068rHvX487JCELpOMs0FmzWajmertbe5eowhGn7SUnCG7b0d93a+pnYvj1Cgmk/bVOaj8CfVs5rHcTq4iV6ktFtFaRj5LmaeLprfOTPyc8nprcX4y6zUILLSj8MevdjsNNRil8zIpk/te5vk1NMlu2n9o7jJV+5musNVW3+So0/tCAy3WAD1jIkrIq4mrYlxWKUIts4rE42vjZuGH92mnaVV7eUerJRa4v4kp0nZyu+i1MpcWr1f2VCpJdcrS9Tf4X4doUdcuefOc7Sbfk9jaQ0u3H0sJj39xLzkvzHTw+Njrkd46ppq3z12OvQ617rqhqG2dQrKcFLm1quj5ohlJp6OxG06c2uTJqmooSWMTVqkVJd0Z9fh+Fk/dfs3229B9cysUjzeOX29TOz0tS4LL7lSEvPQjfDKy+5fyaMapOS2bXkxn+oVo7VJ+pwvS4fHWdRk21gKv7kh8eHVX9x/Q56XF8R/zZ+pXnjaz3q1P5mef5J+vX9N/HYQ4e1rJwj5yRHiMZhqfxV436RSk7c0cbKLfxOT85NgqaXJHvHpcI8XqMq6Ov4rpx/Y0XJ/vVHZehi47ilet+0qO37sfdj6Lcr5Qsd8cMcfUcrnb7MUSelEYok8Uenk2tUtoM9qRVZXbZG5AWPbDXO/Yr3E9oBZzLsBU9p3QAd/xmvLE1lhoNqKWapJco9F3ZuYSjCEVCCSjFWS6HMeFsQnUrSlvKX0TOnp1U+YE8WOGIckwHokTGRh5E0IpAZ/FMPfUzaVXkdBjLOJy9TSTIqSszPxESy53IapUY+IgVJRNPERKNSIFSURuQncQyAQZBygTZRGBE4jR7EsAkULVlZeegXK+InrboAx+YxhmGNgE5Ecp6AyO1gFv3QDboAOuxVGeFquVnlk9HyLtHiyfM6KrSjJOMkmnyepj4nwtSd3GUo9t0SzaynUeLrqXKfGYdTHfhOfKsvnFix8JS5118kydq7jb/wBcguZWr+JoLZ+hWo+FKX36tSXlZfjc0qHAsLD/AIaf/U2/psNG4w63iCpN2gn+P0NOlNzgpNWl95PkzYhUhBWjGMV0UUl9DExtXJO6+F/QsiWq9TRjJyJK0k9UVZSKiCsVpIs1CFoCBxEsSjXECJxGuJM0MkBDJDJMdNlepMB2YpSnz+YtaryRFcBXIRyEbI5S8wHSkNGtjXIBc3b8QG5wA9fzD1UK+YVMCdMFMiTC/wDkB86lrleriBKkmVat9QEq4tmZjMbyZPXiZlei3cAw3EE/denTuWs9zL+xliFOcdmpLo9/5gLgySK7xWX4k492tP5loPjWUldNPydwEYlxHIZKaAWTIZyIcRjYR3lFebSMrEcbhtFuT/hWnrsBoVqtjLq4y7tH15fLqVZ15VN9F0/N8x0UBPBjnIiiLcBZTEGXBgDY2UgVxjX+AF9p2/ABmT+ECeV8PXFJoepELto+a2fQkiVEqYqYy9hYyAWUbkU6RLcUDPrUyrUomtKFyKdL9WAyY0B3skaDoWI50gKnsr729CriOD0pO7hG/VKz9UabgCpgc7W8NRfwzrL/AMs7fiUqvhPrOq/OrJ/1OyjDqOcAODfhKC5O/nclp8AS2R2rpB9nXQDjHwi3+AfDux1s8J2Ip4MDlvsNuQ14M6aWF/XchlhewHO/Yxs8Kb8sMRPC9gMKWGI/sxuTwpDPD/r8QMn2H6uBrfYAA69EliOA63f+oEsWKmNix1wHbA2I2CABYvULDrAFiKVMmQrQFb2Y1wLDQx9gI8gqgS5AygMURco9Ic0BXlAVwJGJBAQOkiOdBFtxGyiBR+z9iKphjRaElADKeHRA8P2RsSpXZHOkBkOk+31A1PZ/qzACe45EaaHKaYD0x1xiY5MByY6IyOork1yv87ASIchgXsBKxs2NjUuCYBFDnuJHcctwGp6jkI1zGuQD2I/1qKmEkAywSFyhIABobFjrgMa1FcRw1gMsI0h6BRQDMnb6gSZQAoLclasvkAALL+gMUAHwY+AAA5BIAAEKnqIADW9yWO/yAAEmxsQACToEgABIIKm4gANBIAAchGgAAFYgAAgAB//Z" alt="Coffee Fellowship">
+        <p class="service-time">Tuesday | 6:00 pm – 8:00 pm</p>
+        <p>Coffee Fellowship ☕</p>
+    </div>
+
+    <div class="service-card">
+        <img src="https://i.ibb.co/RTrQS9HH/Untitled-Design-1.png">
+        <p class="service-time">Sunday | 9:00 am – 10:45 am</p>
+        <p>First Service</p>
+    </div>
+
+    <div class="service-card">
+        <img src="https://i.ibb.co/RTrQS9HH/Untitled-Design-1.png">
+        <p class="service-time">Sunday | 11:00 am – 1:00 pm</p>
+        <p>Second Service</p>
+    </div>
+</div>
+
+<script>
+/* Stars */
+const stars=document.getElementById("stars");
+for(let i=0;i<20;i++){
+    const s=document.createElement("div");
+    s.className="star";
+    s.style.left=Math.random()*100+"vw";
+    s.style.animationDuration=2+Math.random()*3+"s";
+    s.style.animationDelay=Math.random()*20+"s";
+    stars.appendChild(s);
+}
+
+/* Dark Mode */
+function toggleMode(){
+    document.body.classList.toggle("dark");
+    document.body.classList.toggle("light");
+}
+
+/* Panels */
+const contactPanel=document.getElementById("contactPanel");
+const servicesPanel=document.getElementById("servicesPanel"); 
+
+document.getElementById("contactTab").onclick=()=>{
+    servicesPanel.classList.remove("active");
+    contactPanel.classList.add("active");
+};
+
+document.getElementById("servicesTab").onclick=()=>{
+    contactPanel.classList.remove("active");
+    servicesPanel.classList.add("active");
+};
+
+function closePanels(){
+    contactPanel.classList.remove("active");
+    servicesPanel.classList.remove("active");
+}
+document.getElementById("mainContent").onclick=closePanels;
+
+
+
+
+document.getElementById("contactForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    
+    
+    const firstName = e.target.firstName.value.trim();
+    const secondName = e.target.secondName.value.trim();
+    const responseType = e.target.responseType.value;
+    const phoneNumber = e.target.phoneNumber.value.trim();
+    const messageContent = e.target.message.value.trim();
+    const status = document.getElementById("status");
+
+    
+    let actionPhrase = "";
+    switch (responseType) {
+        case "Recommendation":
+            actionPhrase = "Recommends that:";
+            break;
+        case "Complaint":
+            actionPhrase = "Complains that:";
+            break;
+        case "Compliment":
+        default:
+            actionPhrase = "Says that:";
+            break;
+    }
+
+    
+    let emailBody = `${firstName} ${secondName}%0A`;
+    emailBody += `${actionPhrase}%0A`;
+    emailBody += `${messageContent}%0A%0A`;
+    
+    
+    if (phoneNumber) {
+        emailBody += `Phone: ${phoneNumber}`;
+    }
+
+    
+    const subject = `New Website Message: ${responseType} from ${firstName} ${secondName}`;
+    
+    
+    const mailtoLink = `mailto:gitaruchurchontherock@gmail.com?subject=${encodeURIComponent(subject)}&body=${emailBody}`;
+    
+    
+    try {
+        
+        window.location.href = mailtoLink;
+        
+        
+        status.textContent = "Opening your email client... (Please press 'Send' there to finalize the message.)";
+        status.style.color = "lightgreen";
+
+        
+        setTimeout(() => {
+            e.target.reset();
+            status.textContent = "Form is ready for the next message.";
+        }, 5000);
+
+    } catch (error) {
+        status.textContent = "Error preparing email. Please ensure you have an email client set up.";
+        status.style.color = "red";
+    }
+});
+</script>
+
+</body>
+</html>
