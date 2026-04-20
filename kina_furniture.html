@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kina Furniture | Premium Home Living</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4E342E; /* Dark Wood */
+            --secondary: #D7CCC8; /* Warm Sand */
+            --accent: #2E7D32; /* Forest Green */
+            --text-main: #333333;
+            --text-light: #F5F5F5;
+            --bg-light: #FAFAFA;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            background-color: var(--bg-light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- Navbar --- */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 5%;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1.2s ease forwards;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            border-radius: 2px;
+            transition: var(--transition);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: white;
+            border-color: white;
+        }
+
+        /* --- Categories --- */
+        .section {
+            padding: 5rem 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            font-style: italic;
+            color: #666;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .card-img {
+            height: 350px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .card-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        /* --- About Section --- */
+        .about {
+            background: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            padding: 5rem 10%;
+        }
+
+        .about-content {
+            flex: 1;
+        }
+
+        .about-img {
+            flex: 1;
+            height: 500px;
+            background: url('https://images.unsplash.com/photo-1581539250439-c96689b516dd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: 2px;
+        }
+
+        /* --- Instagram CTA --- */
+        .instagram-cta {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 5rem 10%;
+        }
+
+        .instagram-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-insta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 1rem 2rem;
+            background: #E1306C; /* Instagram Color */
+            color: white;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: var(--transition);
+        }
+
+        .btn-insta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(225, 48, 108, 0.4);
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 3rem 10%;
+            background: #111;
+            color: #888;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer-logo {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+            .about { flex-direction: column; text-align: center; }
+            .about-img { height: 300px; width: 100%; order: -1; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">KINA FURNITURE</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#collections">Collections</a>
+            <a href="#about">Our Story</a>
+            <a href="#instagram">Follow Us</a>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <h1>Timeless Elegance for Your Home</h1>
+        <p>Experience the perfect blend of traditional craftsmanship and contemporary design with Kina Furniture's exclusive collections.</p>
+        <a href="#collections" class="btn-primary">Explore Collections</a>
+    </header>
+
+    <section id="collections" class="section">
+        <div class="section-title">
+            <h2>Our Collections</h2>
+            <p>Thoughtfully curated pieces for every room in your home.</p>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80')"></div>
+                <div class="card-content">
+                    <h3>Living Room</h3>
+                    <p>Comfort meets style with our premium sofas and coffee tables.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80')"></div>
+                <div class="card-content">
+                    <h3>Bedroom</h3>
+                    <p>Create your personal sanctuary with handcrafted bed frames.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1617806118233-f8e167c4fa79?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80')"></div>
+                <div class="card-content">
+                    <h3>Dining Room</h3>
+                    <p>Elevate your dining experience with solid wood tables.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="about-content">
+            <h2>The Kina Heritage</h2>
+            <p style="margin-bottom: 1rem;">Founded on the principles of quality and sustainability, Kina Furniture has been handcrafting premium wood furniture for our clients.</p>
+            <p>Every piece is a testament to our artisans' dedication to detail, ensuring that your furniture is not just a utility, but a legacy passed down through generations.</p>
+        </div>
+        <div class="about-img"></div>
+    </section>
+
+    <section id="instagram" class="instagram-cta">
+        <h2>Follow Our Journey</h2>
+        <p style="margin-bottom: 2rem; opacity: 0.9;">Join our community of over 50k home enthusiasts for daily inspiration and exclusive previews.</p>
+        
+        <!-- PLACEHOLDER FOR INSTAGRAM REDIRECT -->
+        <!-- Replace href="#" with your actual Instagram profile URL (e.g., https://instagram.com/kinafurniture) -->
+        <a href="https://www.instagram.com/kina_furnitures?igsh=MWtxeHNpaXJzZjNvbw==" target="_blank" class="btn-insta">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+            Follow on Instagram
+        </a>
+    </section>
+
+    <footer>
+        <div class="footer-logo">KINA FURNITURE</div>
+        <p>&copy; 2026 Kina Furniture. All Rights Reserved.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem; opacity: 0.5;">Crafted for Excellence.</p>
+    </footer>
+
+    <script>
+        // Smooth Scrolling for Navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
